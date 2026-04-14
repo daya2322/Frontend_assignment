@@ -16,7 +16,7 @@ export default function Register() {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      await axios.post("http://localhost:5000/api/auth/register", form);
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/register`, form);
       router.push("/login");
     } catch {
       alert("Something went wrong");

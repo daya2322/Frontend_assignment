@@ -61,7 +61,7 @@ export default function Dashboard() {
     const token = localStorage.getItem("token");
     if (!token) { router.push("/login"); return; }
     axios
-      .get("http://localhost:5000/api/auth/profile", {
+      .get(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/profile`, {
         headers: { Authorization: token },
       })
       .then(res => setUser(res.data))
